@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunny Skies — Happy Flight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="600" aria-label="Sunny Skies Happy Flight game canvas"></canvas>
+
+  <!-- Top HUD: altitude / speed / heading / score / rings / time -->
+  <div id="hud" aria-label="Flight instruments">
+    <div class="hud-box"><span class="hud-label">ALTITUDE</span><span class="hud-value" id="hud-alt">120 ft</span></div>
+    <div class="hud-box"><span class="hud-label">SPEED</span><span class="hud-value" id="hud-speed">85 kt</span></div>
+    <div class="hud-box"><span class="hud-label">HEADING</span><span class="hud-value" id="hud-hdg">000° N</span></div>
+    <div class="hud-box"><span class="hud-label">SCORE</span><span class="hud-value" id="hud-score">0</span></div>
+    <div class="hud-box"><span class="hud-label">RINGS</span><span class="hud-value" id="hud-rings">0 / 12</span></div>
+    <div class="hud-box"><span class="hud-label">TIME</span><span class="hud-value" id="hud-time">0:00</span></div>
+  </div>
+
+  <div id="next-ring">Next ring: straight ahead — fly through the glowing ring!</div>
+  <div id="toast"></div>
+
+  <!-- Bottom instrument panel: artificial horizon, dials, throttle -->
+  <div id="instruments" aria-label="Instrument panel">
+    <div class="inst">
+      <div class="inst-label">ATTITUDE</div>
+      <div class="horizon"><div class="horizon-inner" id="horizon-inner"><div class="horizon-sky"></div><div class="horizon-ground"></div><div class="horizon-line"></div></div><div class="horizon-plane">✈</div></div>
+    </div>
+    <div class="inst">
+      <div class="inst-label">ALTIMETER</div>
+      <div class="dial"><span id="dial-alt">120</span><small>ft</small></div>
+    </div>
+    <div class="inst">
+      <div class="inst-label">AIRSPEED</div>
+      <div class="dial"><span id="dial-spd">85</span><small>kt</small></div>
+    </div>
+    <div class="inst">
+      <div class="inst-label">COMPASS</div>
+      <div class="dial compass"><span id="dial-hdg">N 000°</span></div>
+      <div class="compass-tape" id="compass-tape">N&nbsp;&nbsp;045&nbsp;&nbsp;E&nbsp;&nbsp;090&nbsp;&nbsp;S&nbsp;&nbsp;180&nbsp;&nbsp;W&nbsp;&nbsp;270</div>
+    </div>
+    <div class="inst throttle-inst">
+      <div class="inst-label">THROTTLE <span id="thr-pct">60%</span></div>
+      <div class="thr-track"><div class="thr-fill" id="thr-fill"></div></div>
+      <div class="thr-hint">Shift ▲ &nbsp; Ctrl ▼ &nbsp; or mouse wheel</div>
+    </div>
+    <button id="mute-btn" type="button" title="Mute / unmute sound (M)">🔊 Sound on</button>
+  </div>
+
+  <div id="tutorial">
+    <strong>How to fly:</strong>
+    ← → / A D turn &nbsp;·&nbsp; ↑ ↓ / W S climb &amp; descend &nbsp;·&nbsp; Shift throttle up, Ctrl throttle down<br>
+    Mouse: move to steer, wheel = throttle &nbsp;·&nbsp; P pause &nbsp;·&nbsp; R restart &nbsp;·&nbsp; M mute<br>
+    Fly through all <b>12 glowing rings</b>, then land gently on the runway at the end!
+  </div>
+
+  <!-- Title / pause / crash / win overlay -->
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-eyebrow">☀️ SUNNY SKIES · A FRIENDLY FLIGHT GAME ☀️</div>
+      <h1 id="overlay-title">Happy Flight</h1>
+      <p id="overlay-text">Fly your little yellow plane over green fields, a winding river and a friendly town. Chase the glowing rings, keep the instruments lit, and land softly on the runway. No enemies, no hurry — just sunshine.</p>
+      <div id="overlay-stats"></div>
+      <button id="start-btn" type="button">▶ &nbsp;Start flying</button>
+      <p id="overlay-hint">Keyboard + mouse · Works fully offline · Best in desktop Chrome</p>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

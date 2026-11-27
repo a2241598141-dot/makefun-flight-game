@@ -1,0 +1,58 @@
+/* Sunny Skies — Happy Flight. All local, no network. Bright, friendly, all ages. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0f2a4d; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+body { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 14px; }
+#wrap { position: relative; width: 960px; max-width: 96vw; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); background: #87ceeb; }
+#game { display: block; width: 100%; height: auto; background: linear-gradient(#7ec8f7, #cfeeff 46%, #7ec850 46%, #4e9b3a); cursor: crosshair; }
+
+/* Top HUD */
+#hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; pointer-events: none; }
+.hud-box { flex: 1; background: rgba(8, 32, 56, .78); border: 2px solid rgba(255,255,255,.55); border-radius: 12px; padding: 7px 8px 6px; color: #fff; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.hud-label { display: block; font-size: 10px; letter-spacing: 1.5px; color: #9be7ff; font-weight: 700; }
+.hud-value { display: block; font-size: 20px; font-weight: 800; line-height: 1.15; color: #fff; text-shadow: 0 1px 0 #123; }
+#next-ring { position: absolute; top: 74px; left: 50%; transform: translateX(-50%); background: rgba(255, 183, 0, .95); color: #402800; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.3); white-space: nowrap; pointer-events: none; }
+#toast { position: absolute; top: 118px; left: 50%; transform: translateX(-50%) scale(.9); background: #fff; color: #0a7a2e; font-weight: 900; font-size: 22px; padding: 8px 18px; border-radius: 999px; opacity: 0; transition: opacity .18s, transform .18s; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+#toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+/* Bottom instruments — lit panel */
+#instruments { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 8px; align-items: stretch; background: rgba(10, 28, 48, .86); border: 2px solid rgba(255,255,255,.5); border-radius: 14px; padding: 8px; color: #fff; }
+.inst { flex: 1; text-align: center; min-width: 0; }
+.inst-label { font-size: 10px; letter-spacing: 1.2px; color: #9be7ff; font-weight: 800; margin-bottom: 5px; }
+.dial { background: #06121f; border: 2px solid #ffd23e; border-radius: 12px; padding: 8px 4px; font-size: 22px; font-weight: 900; color: #ffe27a; box-shadow: inset 0 0 14px rgba(255,210,62,.35); }
+.dial small { font-size: 11px; color: #9be7ff; margin-left: 3px; }
+.dial.compass { font-size: 16px; padding: 11px 4px; color: #7df9c8; }
+.compass-tape { font-size: 10px; color: #bfefff; margin-top: 4px; white-space: nowrap; overflow: hidden; }
+.horizon { width: 76px; height: 76px; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 3px solid #ffd23e; position: relative; background: #3aa7e8; box-shadow: inset 0 0 14px rgba(0,0,0,.35); }
+.horizon-inner { position: absolute; inset: -40px; transition: transform .12s linear; }
+.horizon-sky { height: 50%; background: #3aa7e8; }
+.horizon-ground { height: 50%; background: #8a5a2b; }
+.horizon-line { height: 3px; background: #fff; margin-top: -2px; }
+.horizon-plane { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 20px; color: #fff; text-shadow: 0 1px 3px #000; z-index: 2; }
+.throttle-inst { flex: 1.25; }
+.thr-track { height: 16px; background: #06121f; border-radius: 999px; overflow: hidden; border: 2px solid #ffd23e; }
+.thr-fill { height: 100%; width: 60%; background: linear-gradient(90deg, #37d67a, #ffd23e, #ff8a3d); transition: width .12s; }
+.thr-hint { font-size: 10px; color: #bfefff; margin-top: 6px; }
+#mute-btn { border: 2px solid #ffd23e; background: #ffd23e; color: #402800; font-weight: 800; border-radius: 12px; padding: 6px 10px; cursor: pointer; align-self: center; }
+#mute-btn:hover { background: #ffe27a; }
+
+#tutorial { position: absolute; left: 10px; bottom: 108px; max-width: 620px; background: rgba(255,255,255,.92); color: #123; font-size: 12.5px; line-height: 1.5; padding: 8px 12px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }
+
+/* Overlay screens */
+#overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 32, 56, .42); z-index: 5; }
+#overlay.hidden { display: none; }
+#overlay-card { width: min(620px, 88%); background: rgba(255,255,255,.97); border-radius: 20px; padding: 26px 28px 22px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+#overlay-eyebrow { font-size: 11px; letter-spacing: 2px; color: #e67e00; font-weight: 900; }
+#overlay-title { margin: 8px 0 6px; font-size: 52px; line-height: 1; color: #0f4c8c; }
+#overlay-text { margin: 0 auto 14px; max-width: 520px; color: #33475c; font-size: 15px; line-height: 1.55; }
+#overlay-stats { font-size: 17px; font-weight: 800; color: #0a7a2e; margin-bottom: 14px; line-height: 1.6; }
+#overlay-stats:empty { display: none; }
+#start-btn { background: #ffb700; border: none; color: #402800; font-size: 19px; font-weight: 900; padding: 13px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 0 #d18f00; }
+#start-btn:hover { background: #ffcb2e; }
+#start-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #d18f00; }
+#overlay-hint { font-size: 12px; color: #7a8a99; margin: 14px 0 0; }
+@media (max-width: 700px) {
+  #overlay-title { font-size: 36px; }
+  .hud-value { font-size: 15px; }
+  #tutorial { display: none; }
+  #instruments { flex-wrap: wrap; }
+}
